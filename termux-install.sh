@@ -1,6 +1,6 @@
 #!/data/data/com.termux/files/usr/bin/bash
 set -Eeuo pipefail
-PROJECT_DIR="${PROJECT_DIR:-$HOME/transmission-cloudflare-manager}"; REPO_URL="${REPO_URL:-}"; PORT=5000
+PROJECT_DIR="${PROJECT_DIR:-$HOME/transmission-cloudflare-manager}"; REPO_URL="${REPO_URL:-https://github.com/kumarmanne1996/transmission-cloudflare-manager.git}"; PORT=5000
 say(){ echo "[$(date '+%H:%M:%S')] $*"; }
 stop(){ for f in "$PROJECT_DIR/flask.pid" "$PROJECT_DIR/cloudflare.pid"; do if [[ -f "$f" ]]; then p=$(cat "$f"||true); [[ -n "$p" ]] && kill "$p" 2>/dev/null||true; rm -f "$f"; fi; done; pkill -x transmission-da 2>/dev/null||true; }
 install(){ pkg update -y; pkg upgrade -y; pkg install -y python git curl wget cloudflared transmission coreutils; termux-setup-storage||true; command -v termux-wake-lock >/dev/null 2>&1 && termux-wake-lock||true; }
