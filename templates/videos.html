@@ -1,1 +1,57 @@
-{% extends 'base.html' %}{% block content %}<h1>Downloaded videos</h1><p><a href="{{ url_for('dashboard.index') }}">Back to dashboard</a></p>{% for v in videos %}<section class="panel"><h3>{{ v.name }}</h3><p>{{ v.size_mb }} MB</p><video controls playsinline preload="metadata" style="width:100%;max-height:70vh;background:#111"><source src="{{ url_for('dashboard.video_file',filename=v.name) }}">Your browser may not support this video format.</video></section>{% else %}<section class="panel">No supported video files found.</section>{% endfor %}{% endblock %}
+
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Downloaded videos</h1>
+
+<p>
+    <a href="{{ url_for('dashboard.index') }}">Back to dashboard</a>
+</p>
+
+{% if videos %}
+    <section class="panel">
+        <label for="videoSelect"><strong>Select Video:</strong></label>
+
+        <select id="videoSelect" class="form-control" style="width:100%; padding:10px; margin:10px 0;">
+            {% for v in videos %}
+                <option value="{{ url_for('dashboard.video_file', filename=v.name) }}"
+                        {% if loop.first %}selected{% endif %}>
+                    {{ v.name }} ({{ v.size_mb }} MB)
+                </option>
+            {% endfor %}
+        </select>
+
+        <video
+            id="videoPlayer"
+            controls
+            playsinline
+            preload="metadata"
+            style="width:100%; max-height:70vh; background:#111;"
+        >
+            <source
+                src="{{ url_for('dashboard.video_file', filename=videos[0].name) }}"
+            >
+            Your browser may not support this video format.
+        </video>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const videoSelect = document.getElementById('videoSelect');
+            const videoPlayer = document.getElementById('videoPlayer');
+
+            videoSelect.addEventListener('change', function () {
+                videoPlayer.pause();
+                videoPlayer.src = this.value;
+                videoPlayer.load();
+            });
+        });
+    </script>
+
+{% else %}
+    <section class="panel">
+        No supported video files found.
+    </section>
+{% endif %}
+
+{% endblock %}
