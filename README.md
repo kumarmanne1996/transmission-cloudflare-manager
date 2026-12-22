@@ -23,3 +23,10 @@ Commands: `bash termux-install.sh start|stop|restart|status|logs`.
 
 ## Notes
 The app expects Transmission's default download directory at `~/storage/downloads/Transmission`. The GoFile API response can change. Review `services/monitor.py` if your Transmission CLI output or download layout differs.
+
+
+## GoFile troubleshooting
+
+The upload client first calls `https://api.gofile.io/servers` and then uploads to the returned server's `/uploadFile` endpoint. This is required because GoFile uses dynamic upload servers; the old fixed `upload.gofile.io` hostname can fail.
+
+Watch upload and monitor messages with `bash termux-install.sh logs`. The dashboard's GoFile table shows `Connecting to GoFile`, `Uploading`, `Completed`, or `Failed`, including the last error. If a completed torrent is not picked up, check the `[monitor]` log for its actual Transmission location and confirm that the download folder is accessible.
