@@ -16,4 +16,4 @@ def health(): return {'status':'ok'}
 @app.get('/')
 def home(): return redirect(url_for('dashboard.index') if session.get('logged_in') else ('auth.login' if user_exists() else 'auth.setup'))
 if __name__=='__main__':
-    init_db(); start_monitor(); app.run(host=HOST,port=PORT,debug=False,threaded=True)
+    init_db(); start_monitor(); app.run(host=HOST,port=PORT,debug=True,threaded=True)
